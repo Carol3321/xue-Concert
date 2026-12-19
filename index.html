@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;500;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@300;500;900&display=swap">
-<link rel="stylesheet" href="css/show.css?v=12.1">
+<link rel="stylesheet" href="css/show.css?v=13">
 
 <!--
   ════════════════════════════════════════════════════════════════════════
@@ -136,6 +136,9 @@ window.KOB_CONFIG = {
       <svg viewBox="0 0 24 24"><path class="spk" d="M4 9.5v5h3.5l4.5 3.5v-12L7.5 9.5H4z"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="off" d="M16 10l4 4M20 10l-4 4"/></svg>
       <span class="sr" id="soundLbl">SOUND OFF</span>
     </button>
+    <label class="tool tool--vol" title="音量 Volume" aria-label="音量">
+      <input type="range" id="volSlider" min="0" max="100" value="80" step="1">
+    </label>
     <div class="settings">
       <button type="button" id="btnSettings" class="tool" title="Picture quality" aria-label="Picture quality" aria-haspopup="true">
         <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
@@ -291,9 +294,9 @@ window.KOB_CONFIG = {
 <script src="js/kob-sfx.js?v=12.1"></script>
 <script src="js/kob-world.js?v=12.1"></script>
 <script src="js/kob-post.js?v=12.1"></script>
-<script src="js/kob-ui.js?v=12.1"></script>
+<script src="js/kob-ui.js?v=13"></script>
 <script src="js/kob-deck.js?v=12.1"></script>
-<script src="js/audio.js?v=12.1"></script>
-<script src="js/kob-main.js?v=12.1" id="kob-main"></script>
+<script src="js/audio.js?v=13"></script>
+<script src="js/kob-main.js?v=13" id="kob-main"></script>
 </body>
 </html>

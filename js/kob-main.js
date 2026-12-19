@@ -1224,6 +1224,7 @@
       fly = { t0: performance.now(), dur: 3200, p0: camera.position.clone(), g0: controls.target.clone(), f0: lens, p1: p.clone(), g1: g.clone(), f1: lensMm || 30 };
     };
     app.toggleSound = function () { const on = KOBAudio.enable(!KOBAudio.isOn()); ui.setSound(on); if (on) KOBAudio.setVolume(P.volume); };
+    app.setVolume = function (v) { v = Math.min(1, Math.max(0, v)); P.volume = v; KOBAudio.setVolume(v); ui.setVolume(v); };
     const QUAL_ORDER = ['auto', 'low', 'medium', 'high', 'ultra'];
     let autoQ = P.quality === 'auto';
     app.setQuality = function (name) {
@@ -1632,6 +1633,11 @@
       camera.near = Math.min(2.5, Math.max(0.4, camera.position.y * 0.04));
       camera.updateProjectionMatrix();
       camera.updateMatrixWorld();
+      // 空间音频：AudioListener 跟随相机位置与朝向，实现真实 3D 声场
+      if (KOBAudio.isOn()) {
+        camera.getWorldDirection(fwd);
+        KOBAudio.setListener(camera.position.x, camera.position.y, camera.position.z, fwd.x, fwd.y, fwd.z, camera.up.x, camera.up.y, camera.up.z);
+      }
       const vfov = camera.fov * Math.PI / 180;
       U.uPxWorld.value = 2 * Math.tan(vfov / 2) / RH;
       U.uPxScale.value = RH / (2 * Math.tan(vfov / 2));

@@ -121,6 +121,7 @@
     $('#buildStamp').textContent = 'Build ' + (window.KOB_BUILD || '?') + ' · 万兽之王 Live';
     /* tools ------------------------------------------------------------------ */
     $('#btnSound').addEventListener('click', () => app.toggleSound());
+    $('#volSlider').addEventListener('input', (e) => app.setVolume(Number(e.target.value) / 100));
     // picture quality lives in a small popover behind the sliders icon
     const menu = $('#menu'), bSet = $('#btnSettings');
     const closeMenu = () => { menu.classList.remove('on'); bSet.classList.remove('is-open'); };
@@ -189,6 +190,7 @@
       },
       setPaused(p) { body.classList.toggle('paused', p); },
       setSound(on) { $('#btnSound').classList.toggle('is-on', on); $('#soundLbl').textContent = on ? 'SOUND ON' : 'SOUND OFF'; },
+      setVolume(v) { const s = $('#volSlider'); if (s && Math.abs(Number(s.value) - v * 100) > 1) s.value = Math.round(v * 100); },
       setQuality(q, active) {
         $('#qualityLbl').textContent = String(active || q).toUpperCase();
         document.querySelectorAll('#menu [data-q]').forEach((b) => b.classList.toggle('is-on', b.dataset.q === q));

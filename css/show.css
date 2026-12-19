@@ -164,6 +164,11 @@ body:not(.is-booting) #boot { opacity: 0; visibility: hidden; }
 .tool--sound .spk { fill: currentColor; stroke: none; }
 .tool--sound .on { display: none; } .tool--sound.is-on .on { display: inline; } .tool--sound.is-on .off { display: none; }
 .tool--sound:not(.is-on) { color: var(--gold-2); }
+.tool--vol { width: auto; padding: 0 8px; cursor: default; border-radius: 8px; }
+.tool--vol:hover { background: none; }
+#volSlider { width: 64px; height: 3px; -webkit-appearance: none; appearance: none; background: rgba(255,255,255,.22); border-radius: 2px; outline: none; cursor: pointer; }
+#volSlider::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); border: 1px solid var(--gold-2); cursor: pointer; }
+#volSlider::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--ink); border: 1px solid var(--gold-2); cursor: pointer; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
 .settings { position: relative; }
